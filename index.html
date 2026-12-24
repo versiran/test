@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>買不買審核</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>買不買審核</h1>
+    <div id="accountBar" class="account-bar" hidden>
+      <span id="accountName"></span>
+      <button id="renameBtn" type="button" class="btn btn-ghost">改名</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="setupNotice" class="card notice" hidden>
+      <h2>尚未設定資料庫</h2>
+      <p>這個網站還沒接上 Supabase。請依照 <code>README.md</code> 建立免費 Supabase 專案、執行 <code>supabase-schema.sql</code>，再把專案網址與 anon key 填進 <code>config.js</code>。</p>
+    </section>
+
+    <section id="authSection" class="card" hidden>
+      <h2>建立你的帳號</h2>
+      <p class="muted">填一個姓名即可，姓名不可與別人重複。帳號會記在這台裝置的瀏覽器裡。</p>
+      <form id="createAccountForm" class="stack">
+        <label>姓名
+          <input id="accountNameInput" type="text" maxlength="30" required placeholder="例如：鴞">
+        </label>
+        <button class="btn btn-primary" type="submit">建立帳號</button>
+      </form>
+    </section>
+
+    <div id="appSection" hidden>
+      <section class="card">
+        <h2>我的小組</h2>
+        <div id="groupList" class="group-list"></div>
+        <div class="two-col">
+          <form id="createGroupForm" class="stack">
+            <h3>建立小組</h3>
+            <label>小組名稱
+              <input id="groupNameInput" type="text" maxlength="40" required placeholder="例如：勸敗委員會">
+            </label>
+            <button class="btn btn-primary" type="submit">建立小組</button>
+          </form>
+          <form id="joinGroupForm" class="stack">
+            <h3>用代碼加入朋友的小組</h3>
+            <label>小組代碼（6 碼）
+              <input id="groupCodeInput" type="text" maxlength="6" required placeholder="例如：A3K9QX" autocapitalize="characters">
+            </label>
+            <button class="btn btn-primary" type="submit">加入小組</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>新增審核案件</h2>
+        <form id="createCaseForm" class="stack">
+          <label>送到哪個小組
+            <select id="caseGroupSelect" required></select>
+          </label>
+          <label>想買的東西
+            <input id="caseNameInput" type="text" maxlength="100" required placeholder="例如：機械鍵盤">
+          </label>
+          <div class="two-col">
+            <label>價格（選填）
+              <input id="casePriceInput" type="number" min="0" step="any" placeholder="例如：2990">
+            </label>
+            <label>商品連結（選填）
+              <input id="caseLinkInput" type="url" placeholder="https://…">
+            </label>
+          </div>
+          <label>想買的理由（選填）
+            <textarea id="caseReasonInput" rows="2" maxlength="500" placeholder="為什麼想買？"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">送出審核</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="filter-row">
+          <h2>審核案件</h2>
+          <div class="filters">
+            <select id="groupFilter" aria-label="依小組篩選"></select>
+            <select id="statusFilter" aria-label="依狀態篩選">
+              <option value="pending">待審</option>
+              <option value="closed">已結案</option>
+              <option value="all">全部</option>
+            </select>
+            <button id="refreshBtn" type="button" class="btn btn-ghost">重新整理</button>
+          </div>
+        </div>
+        <div id="caseList" class="case-list"></div>
+      </section>
+    </div>
+
+    <p id="message" class="message" role="status"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
