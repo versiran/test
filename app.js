@@ -58,6 +58,7 @@ async function init() {
     $("setupNotice").hidden = false;
     return;
   }
+  if (!window.supabase) { showMessage("連線元件載入失敗，請重新整理頁面。"); renderAuth(); return; }
   supabase = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
 
   if (identity) {
