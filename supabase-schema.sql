@@ -88,3 +88,11 @@ begin
     );
   end loop;
 end $$;
+
+-- Data API 需要的表格權限（RLS policy 仍負責列層級限制）
+grant select, insert, update, delete on public.profiles to anon, authenticated;
+grant select, insert, update, delete on public.groups to anon, authenticated;
+grant select, insert, update, delete on public.group_members to anon, authenticated;
+grant select, insert, update, delete on public.cases to anon, authenticated;
+grant select, insert, update, delete on public.votes to anon, authenticated;
+grant select, insert, update, delete on public.comments to anon, authenticated;
