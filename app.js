@@ -315,6 +315,8 @@ $("createAccountForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("accountNameInput").value.trim();
   if (!name) return;
+  if (!supabase) { showMessage("還沒連上資料庫，請重新整理頁面再試。"); return; }
+  showMessage("建立中…");
   const key = crypto.randomUUID() + crypto.randomUUID();
   const { data, error } = await supabase
     .from("profiles")
